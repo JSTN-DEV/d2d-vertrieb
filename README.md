@@ -2,6 +2,17 @@
 
 Moderne, mehrseitige Website für ein Door2Door-Vertriebsunternehmen – clean, hell, premium (2026 Startup-/Agency-Look) mit blauem Akzent, schwarzen Buttons, abgerundeten Karten und sanften Scroll-Animationen.
 
+**🌐 Live:** https://jstn-dev.github.io/d2d-vertrieb/
+
+## Deployment (GitHub Pages)
+
+```bash
+npm run deploy   # baut /dist und veröffentlicht es auf dem gh-pages-Branch
+```
+
+Das Repo ist für GitHub Pages konfiguriert (`base: "/d2d-vertrieb/"` in `vite.config.js`
+plus SPA-404-Redirect, damit Deep-Links wie `/bewerben` funktionieren).
+
 ## Tech-Stack
 
 - **Vite** + **React 18**
