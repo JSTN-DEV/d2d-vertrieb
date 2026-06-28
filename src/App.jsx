@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar.jsx";
 import Footer from "./components/Footer.jsx";
+import { ScrollProgress } from "./components/effects.jsx";
 import Home from "./pages/Home.jsx";
 import Partner from "./pages/Partner.jsx";
 import About from "./pages/About.jsx";
@@ -19,6 +20,7 @@ function ScrollToTop() {
 export default function App() {
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip">
+      <ScrollProgress />
       <ScrollToTop />
       <Navbar />
       <main className="flex-1">

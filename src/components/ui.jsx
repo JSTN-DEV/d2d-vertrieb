@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 
+const MotionLink = motion.create(Link);
+
 /* ---------- Layout ---------- */
 
 export function Container({ className = "", children }) {
@@ -37,36 +39,50 @@ export function Button({
   ...props
 }) {
   const base =
-    "group inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-all duration-300 will-change-transform active:scale-[0.98] focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200";
+    "group relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full font-semibold transition-colors duration-300 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-200";
   const variants = {
     primary:
-      "bg-ink text-white shadow-soft hover:-translate-y-0.5 hover:bg-black hover:shadow-card",
+      "bg-ink text-white shadow-soft hover:bg-black hover:shadow-card",
     secondary:
-      "bg-white text-ink ring-1 ring-line shadow-soft hover:-translate-y-0.5 hover:ring-brand-300 hover:text-brand-700",
+      "bg-white text-ink ring-1 ring-line shadow-soft hover:ring-brand-300 hover:text-brand-700",
     brand:
-      "bg-brand-500 text-white shadow-soft hover:-translate-y-0.5 hover:bg-brand-600 hover:shadow-card",
+      "bg-brand-500 text-white shadow-soft hover:bg-brand-600 hover:shadow-card",
     ghost: "text-ink hover:text-brand-700",
   };
   const cls = `${base} ${sizes[size]} ${variants[variant]} ${className}`;
 
+  const motionProps = {
+    whileHover: { y: -2, scale: 1.02 },
+    whileTap: { scale: 0.97 },
+    transition: { type: "spring", stiffness: 400, damping: 22 },
+  };
+
+  const shine =
+    variant === "primary" ? (
+      <span className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+    ) : null;
+
   if (as === "a") {
     return (
-      <a href={href} className={cls} {...props}>
-        {children}
-      </a>
+      <motion.a href={href} className={cls} {...motionProps} {...props}>
+        {shine}
+        <span className="relative z-10 flex items-center gap-2">{children}</span>
+      </motion.a>
     );
   }
   if (as === "button") {
     return (
-      <button className={cls} {...props}>
-        {children}
-      </button>
+      <motion.button className={cls} {...motionProps} {...props}>
+        {shine}
+        <span className="relative z-10 flex items-center gap-2">{children}</span>
+      </motion.button>
     );
   }
   return (
-    <Link to={to} className={cls} {...props}>
-      {children}
-    </Link>
+    <MotionLink to={to} className={cls} {...motionProps} {...props}>
+      {shine}
+      <span className="relative z-10 flex items-center gap-2">{children}</span>
+    </MotionLink>
   );
 }
 
@@ -74,12 +90,19 @@ export function Button({
 
 export function Badge({ children, className = "" }) {
   return (
-    <span
+    <motion.span
+      initial={{ opacity: 0, scale: 0.92 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
       className={`inline-flex items-center gap-2 rounded-full bg-brand-50 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-brand-700 ring-1 ring-brand-100 ${className}`}
     >
-      <span className="h-1.5 w-1.5 rounded-full bg-brand-500" />
+      <span className="relative flex h-1.5 w-1.5">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-400 opacity-60" />
+        <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brand-500" />
+      </span>
       {children}
-    </span>
+    </motion.span>
   );
 }
 
@@ -97,13 +120,15 @@ export function Eyebrow({ children, className = "" }) {
 
 export function Card({ className = "", children, hover = true }) {
   return (
-    <div
-      className={`rounded-3xl border border-line bg-surface p-7 shadow-soft transition-all duration-300 ${
-        hover ? "hover:-translate-y-1 hover:shadow-card hover:border-brand-200" : ""
+    <motion.div
+      whileHover={hover ? { y: -6, scale: 1.01 } : undefined}
+      transition={{ type: "spring", stiffness: 320, damping: 22 }}
+      className={`rounded-3xl border border-line bg-surface p-7 shadow-soft transition-shadow duration-300 ${
+        hover ? "hover:border-brand-200 hover:shadow-card" : ""
       } ${className}`}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }
 
@@ -114,24 +139,26 @@ export function IconBox({ children, tone = "brand", className = "" }) {
     light: "bg-canvas text-ink ring-line",
   };
   return (
-    <div
+    <motion.div
+      whileHover={{ scale: 1.08, rotate: -3 }}
+      transition={{ type: "spring", stiffness: 400, damping: 16 }}
       className={`flex h-12 w-12 items-center justify-center rounded-2xl ring-1 ${tones[tone]} ${className}`}
     >
       {children}
-    </div>
+    </motion.div>
   );
 }
 
 /* ---------- Scroll Reveal ---------- */
 
-export function Reveal({ children, delay = 0, y = 24, className = "" }) {
+export function Reveal({ children, delay = 0, y = 24, blur = false, className = "" }) {
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y }}
-      whileInView={{ opacity: 1, y: 0 }}
+      initial={{ opacity: 0, y, filter: blur ? "blur(8px)" : "blur(0px)" }}
+      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
       viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.65, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>

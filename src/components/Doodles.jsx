@@ -114,3 +114,42 @@ export function BlobBackdrop({ className = "" }) {
     </svg>
   );
 }
+
+export function ZigZag({ className = "" }) {
+  return (
+    <svg className={className} width="80" height="48" viewBox="0 0 80 48" fill="none" aria-hidden="true">
+      <path
+        d="M4 36L20 12L36 28L52 8L68 24L76 16"
+        stroke="currentColor"
+        strokeWidth="4"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        strokeDasharray="120"
+        style={{ strokeDashoffset: 120 }}
+        className="[animation:draw-line_3s_ease-in-out_infinite_alternate]"
+      />
+    </svg>
+  );
+}
+
+export function PlusGrid({ className = "" }) {
+  return (
+    <svg className={className} width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      {[16, 32, 48].map((x) =>
+        [16, 32, 48].map((y) => (
+          <path key={`${x}-${y}`} d={`M${x - 4} ${y}h8M${x} ${y - 4}v8`} stroke="currentColor" strokeWidth="2" strokeLinecap="round" opacity="0.5" />
+        ))
+      )}
+    </svg>
+  );
+}
+
+export function CircleBurst({ className = "" }) {
+  return (
+    <svg className={`animate-wiggle ${className}`} width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
+      <circle cx="28" cy="28" r="8" fill="currentColor" opacity="0.35" />
+      <circle cx="28" cy="28" r="16" stroke="currentColor" strokeWidth="2" opacity="0.5" />
+      <circle cx="28" cy="28" r="24" stroke="currentColor" strokeWidth="1.5" strokeDasharray="4 6" opacity="0.35" />
+    </svg>
+  );
+}

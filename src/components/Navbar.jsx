@@ -14,12 +14,17 @@ const links = [
 function Logo() {
   return (
     <Link to="/" className="group flex items-center gap-2.5" aria-label="D2D Vertrieb Startseite">
-      <span className="grid h-10 w-10 place-items-center rounded-2xl bg-ink text-white transition-transform duration-300 group-hover:scale-105">
+      <motion.span
+        whileHover={{ scale: 1.08, rotate: -4 }}
+        whileTap={{ scale: 0.95 }}
+        transition={{ type: "spring", stiffness: 400, damping: 18 }}
+        className="grid h-10 w-10 place-items-center rounded-2xl bg-ink text-white shadow-soft"
+      >
         <span className="font-display text-lg font-extrabold leading-none">
           D<span className="text-brand-400">2</span>D
         </span>
-      </span>
-      <span className="font-display text-lg font-extrabold tracking-tight text-ink">
+      </motion.span>
+      <span className="font-display text-lg font-extrabold tracking-tight text-ink transition-colors group-hover:text-brand-600">
         Vertrieb
       </span>
     </Link>

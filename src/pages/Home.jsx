@@ -35,7 +35,28 @@ import {
   SectionHeading,
 } from "../components/ui.jsx";
 import { CTASection } from "../components/sections.jsx";
-import { Sparkle, Dots, Ring, Squiggle, Arrow } from "../components/Doodles.jsx";
+import { Sparkle, Dots, Ring, Squiggle, Arrow, CircleBurst, PlusGrid, ZigZag } from "../components/Doodles.jsx";
+import {
+  AmbientOrbs,
+  Marquee,
+  CountUp,
+  TiltCard,
+  GlowCard,
+  FloatWrap,
+  Parallax,
+  Particles,
+} from "../components/effects.jsx";
+
+const marqueeItems = [
+  "Door2Door Vertrieb",
+  "Persönlicher Kontakt",
+  "Messbare Ergebnisse",
+  "12+ aktive Teams",
+  "95% Kundenzufriedenheit",
+  "Professionelles Coaching",
+  "Skalierbare Kampagnen",
+  "Transparentes Reporting",
+];
 
 const HERO_IMG =
   "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=80";
@@ -133,25 +154,30 @@ const benefits = [
 
 /* ---------------- Hero ---------------- */
 
-function FloatingCard({ className = "", children, delay = 0 }) {
+function FloatingCard({ className = "", children, delay = 0, floatDelay = 0 }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.9, y: 12 }}
-      animate={{ opacity: 1, scale: 1, y: 0 }}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
-      className={`absolute rounded-2xl border border-line bg-white/95 p-3.5 shadow-float backdrop-blur ${className}`}
-    >
-      {children}
-    </motion.div>
+    <FloatWrap delay={floatDelay} className={`absolute ${className}`}>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.9, y: 12 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+        whileHover={{ scale: 1.05, y: -4 }}
+        className="rounded-2xl border border-line bg-white/95 p-3.5 shadow-float backdrop-blur"
+      >
+        {children}
+      </motion.div>
+    </FloatWrap>
   );
 }
 
 function Hero() {
   return (
     <section className="relative overflow-hidden pt-10 sm:pt-14">
+      <AmbientOrbs />
+      <Particles count={10} className="-z-10" />
       <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute -left-32 top-10 h-96 w-96 rounded-full bg-brand-50 blur-3xl" />
-        <div className="absolute right-0 top-40 h-80 w-80 rounded-full bg-brand-100/50 blur-3xl" />
+        <PlusGrid className="absolute left-[8%] top-32 hidden h-14 w-14 text-brand-200 lg:block" />
+        <ZigZag className="absolute right-[12%] top-48 hidden h-12 w-16 text-brand-300 lg:block" />
       </div>
 
       <Container>
@@ -161,14 +187,20 @@ function Hero() {
             <Reveal>
               <Badge>Moderner Direktvertrieb</Badge>
             </Reveal>
-            <Reveal delay={0.06}>
+            <Reveal delay={0.06} blur>
               <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.03] sm:text-5xl md:text-[3.6rem]">
                 Wir bringen starke Marken{" "}
                 <span className="relative whitespace-nowrap text-brand-600">
                   direkt zu den
                   <Squiggle className="absolute -bottom-3 left-0 hidden h-4 w-full text-brand-300 sm:block" />
                 </span>{" "}
-                <span className="text-brand-600">Menschen.</span>
+                <motion.span
+                  className="inline-block text-brand-600"
+                  animate={{ y: [0, -3, 0] }}
+                  transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                >
+                  Menschen.
+                </motion.span>
               </h1>
             </Reveal>
             <Reveal delay={0.12}>
@@ -193,22 +225,29 @@ function Hero() {
 
             <Reveal delay={0.24}>
               <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-3">
-                {trustPoints.map((t) => (
-                  <li key={t} className="flex items-center gap-2 text-sm font-medium text-ink-soft">
+                {trustPoints.map((t, i) => (
+                  <motion.li
+                    key={t}
+                    initial={{ opacity: 0, x: -12 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.5 + i * 0.1, duration: 0.5 }}
+                    className="flex items-center gap-2 text-sm font-medium text-ink-soft"
+                  >
                     <CheckCircle2 className="h-5 w-5 text-brand-500" />
                     {t}
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
             </Reveal>
           </div>
 
           {/* Right */}
-          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
+          <Parallax offset={24} className="relative mx-auto w-full max-w-md lg:max-w-none">
             <div className="pointer-events-none absolute inset-0 -z-10">
               <Ring className="absolute -right-6 -top-8 h-28 w-28 text-brand-200 animate-spin-slow" />
               <Dots className="absolute -left-8 bottom-16 h-20 w-20 text-brand-200" />
               <Sparkle className="absolute right-10 bottom-2 h-8 w-8 text-brand-300 animate-floaty" />
+              <CircleBurst className="absolute -left-4 top-1/2 hidden h-12 w-12 text-brand-300 md:block" />
             </div>
 
             <motion.div
@@ -217,18 +256,23 @@ function Hero() {
               transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
               className="relative"
             >
-              <div className="absolute inset-x-6 top-6 -z-10 aspect-[4/5] rounded-[2.5rem] bg-brand-500/90" />
+              <motion.div
+                className="absolute inset-x-6 top-6 -z-10 aspect-[4/5] rounded-[2.5rem] bg-brand-500/90"
+                animate={{ rotate: [0, 1.5, 0, -1.5, 0] }}
+                transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+              />
               <div className="overflow-hidden rounded-[2.5rem] border border-line bg-surface shadow-card">
-                <img
+                <motion.img
                   src={HERO_IMG}
                   alt="Selbstbewusster Vertriebsmitarbeiter"
                   loading="eager"
                   className="aspect-[4/5] w-full object-cover"
+                  whileHover={{ scale: 1.04 }}
+                  transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 />
               </div>
 
-              {/* Floating stat cards */}
-              <FloatingCard className="-left-4 top-10 sm:-left-8" delay={0.5}>
+              <FloatingCard className="-left-4 top-10 sm:-left-8" delay={0.5} floatDelay={0}>
                 <div className="flex items-center gap-3">
                   <IconBox tone="brand" className="h-10 w-10">
                     <TrendingUp className="h-5 w-5" />
@@ -240,7 +284,7 @@ function Hero() {
                 </div>
               </FloatingCard>
 
-              <FloatingCard className="-right-3 top-28 sm:-right-7" delay={0.65}>
+              <FloatingCard className="-right-3 top-28 sm:-right-7" delay={0.65} floatDelay={1.2}>
                 <div className="flex items-center gap-3">
                   <IconBox tone="ink" className="h-10 w-10">
                     <Star className="h-5 w-5" />
@@ -252,7 +296,7 @@ function Hero() {
                 </div>
               </FloatingCard>
 
-              <FloatingCard className="-left-3 bottom-24 sm:-left-6" delay={0.8}>
+              <FloatingCard className="-left-3 bottom-24 sm:-left-6" delay={0.8} floatDelay={2.4}>
                 <div className="flex items-center gap-3">
                   <IconBox tone="light" className="h-10 w-10">
                     <Users2 className="h-5 w-5" />
@@ -264,7 +308,7 @@ function Hero() {
                 </div>
               </FloatingCard>
 
-              <FloatingCard className="-right-3 bottom-6 w-44 sm:-right-8" delay={0.95}>
+              <FloatingCard className="-right-3 bottom-6 w-44 sm:-right-8" delay={0.95} floatDelay={0.8}>
                 <div className="flex items-center justify-between">
                   <p className="text-xs font-semibold text-ink-soft">Performance</p>
                   <span className="rounded-full bg-brand-50 px-2 py-0.5 text-[0.65rem] font-bold text-brand-600">
@@ -284,7 +328,7 @@ function Hero() {
                 </div>
               </FloatingCard>
             </motion.div>
-          </div>
+          </Parallax>
         </div>
       </Container>
     </section>
@@ -297,16 +341,27 @@ function KpiStrip() {
   return (
     <Container>
       <Reveal>
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line shadow-soft md:grid-cols-4">
-          {kpis.map((k) => (
-            <div key={k.label} className="bg-surface px-6 py-8 text-center transition-colors hover:bg-brand-50/40">
+        <motion.div
+          className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-line bg-line shadow-soft md:grid-cols-4"
+          whileHover={{ boxShadow: "0 18px 40px rgba(16, 18, 21, 0.1)" }}
+        >
+          {kpis.map((k, i) => (
+            <motion.div
+              key={k.label}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: i * 0.08, duration: 0.5 }}
+              whileHover={{ backgroundColor: "rgba(238, 244, 255, 0.6)", scale: 1.02 }}
+              className="bg-surface px-6 py-8 text-center transition-colors"
+            >
               <p className="font-display text-4xl font-extrabold text-ink sm:text-5xl">
-                {k.value}
+                <CountUp value={k.value} />
               </p>
               <p className="mt-2 text-sm font-medium text-muted">{k.label}</p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </Reveal>
     </Container>
   );
@@ -318,6 +373,8 @@ export default function Home() {
   return (
     <>
       <Hero />
+
+      <Marquee items={marqueeItems} />
 
       <div className="pt-4">
         <KpiStrip />
@@ -334,11 +391,15 @@ export default function Home() {
           <Stagger className="mt-12 grid gap-6 md:grid-cols-3">
             {services.map((s) => (
               <StaggerItem key={s.title}>
-                <Card className="h-full">
-                  <IconBox>{s.icon}</IconBox>
-                  <h3 className="mt-6 text-xl font-bold">{s.title}</h3>
-                  <p className="mt-3 leading-relaxed text-muted">{s.text}</p>
-                </Card>
+                <GlowCard>
+                  <TiltCard>
+                    <Card className="h-full">
+                      <IconBox>{s.icon}</IconBox>
+                      <h3 className="mt-6 text-xl font-bold">{s.title}</h3>
+                      <p className="mt-3 leading-relaxed text-muted">{s.text}</p>
+                    </Card>
+                  </TiltCard>
+                </GlowCard>
               </StaggerItem>
             ))}
           </Stagger>
@@ -367,7 +428,11 @@ export default function Home() {
             <Stagger className="space-y-4">
               {whyPoints.map((p, i) => (
                 <StaggerItem key={p.title}>
-                  <div className="group flex gap-5 rounded-3xl border border-line bg-surface p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-card">
+                  <motion.div
+                    whileHover={{ x: 6 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 22 }}
+                    className="group flex gap-5 rounded-3xl border border-line bg-surface p-6 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-brand-200 hover:shadow-card"
+                  >
                     <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink font-display text-lg font-extrabold text-white transition-colors group-hover:bg-brand-500">
                       {String(i + 1).padStart(2, "0")}
                     </span>
@@ -375,7 +440,7 @@ export default function Home() {
                       <h3 className="text-lg font-bold">{p.title}</h3>
                       <p className="mt-1.5 text-muted">{p.text}</p>
                     </div>
-                  </div>
+                  </motion.div>
                 </StaggerItem>
               ))}
             </Stagger>
@@ -395,14 +460,21 @@ export default function Home() {
           <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
               <StaggerItem key={s.title}>
-                <Card className="relative h-full">
-                  <span className="absolute right-6 top-6 font-display text-5xl font-extrabold text-canvas">
-                    {i + 1}
-                  </span>
-                  <IconBox>{s.icon}</IconBox>
-                  <h3 className="mt-6 text-lg font-bold">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
-                </Card>
+                <GlowCard>
+                  <Card className="relative h-full overflow-hidden">
+                    <motion.div
+                      className="absolute -right-4 -top-4 h-24 w-24 rounded-full bg-brand-50"
+                      animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
+                      transition={{ duration: 3 + i, repeat: Infinity }}
+                    />
+                    <span className="absolute right-6 top-6 font-display text-5xl font-extrabold text-canvas">
+                      {i + 1}
+                    </span>
+                    <IconBox>{s.icon}</IconBox>
+                    <h3 className="mt-6 text-lg font-bold">{s.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+                  </Card>
+                </GlowCard>
               </StaggerItem>
             ))}
           </Stagger>
@@ -439,19 +511,23 @@ export default function Home() {
           <div className="overflow-hidden rounded-[2.5rem] border border-line bg-surface shadow-card">
             <div className="grid lg:grid-cols-2">
               <div className="relative min-h-[20rem] overflow-hidden">
-                <img
+                <motion.img
                   src={APPLICANTS_IMG}
                   alt="Motiviertes junges Vertriebsteam"
                   loading="lazy"
                   className="h-full w-full object-cover"
+                  whileHover={{ scale: 1.05 }}
+                  transition={{ duration: 0.7 }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/30 to-transparent" />
-                <div className="absolute bottom-6 left-6 rounded-2xl bg-white/95 px-4 py-3 shadow-float backdrop-blur">
-                  <div className="flex items-center gap-2">
-                    <SparklesIcon className="h-5 w-5 text-brand-500" />
-                    <span className="font-display text-sm font-bold">Karriere mit Perspektive</span>
+                <FloatWrap delay={1.5}>
+                  <div className="absolute bottom-6 left-6 rounded-2xl bg-white/95 px-4 py-3 shadow-float backdrop-blur">
+                    <div className="flex items-center gap-2">
+                      <SparklesIcon className="h-5 w-5 text-brand-500" />
+                      <span className="font-display text-sm font-bold">Karriere mit Perspektive</span>
+                    </div>
                   </div>
-                </div>
+                </FloatWrap>
               </div>
 
               <div className="p-8 sm:p-12">
@@ -465,15 +541,20 @@ export default function Home() {
                 </p>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-2">
-                  {benefits.map((b) => (
-                    <div
+                  {benefits.map((b, i) => (
+                    <motion.div
                       key={b.title}
-                      className="group rounded-2xl border border-line bg-canvas/50 p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-brand-200 hover:bg-white hover:shadow-soft"
+                      initial={{ opacity: 0, y: 16 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ delay: i * 0.08 }}
+                      whileHover={{ y: -4, scale: 1.02 }}
+                      className="group rounded-2xl border border-line bg-canvas/50 p-5 transition-all duration-300 hover:border-brand-200 hover:bg-white hover:shadow-soft"
                     >
                       <IconBox className="h-10 w-10">{b.icon}</IconBox>
                       <h3 className="mt-4 font-bold">{b.title}</h3>
                       <p className="mt-1 text-sm text-muted">{b.text}</p>
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
 
